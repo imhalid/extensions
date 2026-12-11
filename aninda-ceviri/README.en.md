@@ -67,11 +67,11 @@
 ### 1. Load the Extension in Chrome
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/imhalid/aninda-ceviri.git
+   git clone https://github.com/imhalid/extensions.git
    ```
 2. Open `chrome://extensions` in your Chromium browser.
 3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the `aninda-ceviri` folder.
+4. Click **Load unpacked** and select the `extensions/aninda-ceviri` folder.
 
 > The extension works immediately with **Google Translate** with zero additional setup.
 
@@ -80,7 +80,7 @@
 To enable offline on-device translation via Apple's `Translation` framework, paste and run this **single command** in Terminal *(you can also copy it directly from the extension's **Settings** tab)*:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/imhalid/aninda-ceviri/main/install-bridge.sh | bash
+curl -fsSL https://raw.githubusercontent.com/imhalid/extensions/main/aninda-ceviri/install-bridge.sh | bash
 ```
 
 What this script does automatically:

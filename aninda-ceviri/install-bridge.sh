@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_RAW="https://raw.githubusercontent.com/imhalid/aninda-ceviri/main"
+REPO_RAW="https://raw.githubusercontent.com/imhalid/extensions/main/aninda-ceviri"
 EXTENSION_ID="dimgcaflkglcjgplekclkclpchkcapgh"
 HOST_NAME="com.halit.apple_translator"
 INSTALL_DIR="$HOME/Library/Application Support/AnindaCeviri"

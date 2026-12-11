@@ -67,11 +67,11 @@
 ### 1. Eklentiyi Chrome'a Yükleyin
 1. Bu depoyu indirin veya klonlayın:
    ```bash
-   git clone https://github.com/imhalid/aninda-ceviri.git
+   git clone https://github.com/imhalid/extensions.git
    ```
 2. Tarayıcınızda `chrome://extensions` adresini açın.
 3. Sağ üstten **Geliştirici modu (Developer mode)** anahtarını açın.
-4. **Paketsiz öğe yükle (Load unpacked)** butonuna tıklayıp `aninda-ceviri` klasörünü seçin.
+4. **Paketsiz öğe yükle (Load unpacked)** butonuna tıklayıp `extensions/aninda-ceviri` klasörünü seçin.
 
 > Bu adımdan sonra eklenti **Google Çeviri** motoruyla hemen ücretsiz çalışmaya başlar.
 
@@ -80,7 +80,7 @@
 Mac'inizin kendi çevrimdışı `Translation` motorunu kullanmak için aşağıdaki **tek komutu** kopyalayıp Terminal'e yapıştırmanız yeterlidir *(aynı komuta eklentinin **Ayarlar** sekmesinden de tek tıkla kopyalayarak ulaşabilirsiniz)*:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/imhalid/aninda-ceviri/main/install-bridge.sh | bash
+curl -fsSL https://raw.githubusercontent.com/imhalid/extensions/main/aninda-ceviri/install-bridge.sh | bash
 ```
 
 Bu komut şunları otomatik yapar:
