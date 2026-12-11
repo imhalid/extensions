@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Kanal Filtresi</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header reveal">
+      <div class="brand">
+        <img class="brand-icon" src="../icons/icon128.png" alt="" />
+        <div class="brand-text">
+          <h1>Kanal Filtresi</h1>
+          <p id="subtitle">Yükleniyor…</p>
+        </div>
+      </div>
+      <label class="switch" title="Filtreyi aç / kapat">
+        <input type="checkbox" id="enabled" role="switch" aria-label="Filtre açık" />
+        <span class="track"><span class="thumb"></span></span>
+      </label>
+    </header>
+
+    <section class="stats reveal" aria-label="İstatistikler">
+      <div class="stat">
+        <span class="stat-value" id="stat-today">0</span>
+        <span class="stat-label">Bugün gizlenen</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Toplam</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-channels">0</span>
+        <span class="stat-label">Kanal</span>
+      </div>
+    </section>
+
+    <section class="current" id="current" hidden>
+      <div class="current-card">
+        <div class="avatar" id="current-avatar"></div>
+        <div class="current-text">
+          <span class="current-label">Bu sayfadaki kanal</span>
+          <span class="current-name" id="current-name"></span>
+        </div>
+        <button type="button" class="pill-btn danger" id="current-block">Gizle</button>
+      </div>
+    </section>
+
+    <form class="add reveal" id="add-form" autocomplete="off">
+      <div class="field" id="field">
+        <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+        <input id="input" type="text" spellcheck="false"
+          placeholder="Kanal adı, @kullanıcı veya bağlantı" aria-label="Kanal ekle veya ara" />
+        <button type="submit" class="add-btn" id="add-btn" aria-label="Ekle" disabled>
+          <svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="hint" id="hint">&nbsp;</p>
+    </form>
+
+    <section class="list-section reveal">
+      <div class="list-head">
+        <h2>Gizlenen kanallar</h2>
+        <span class="badge" id="count">0</span>
+      </div>
+      <div class="list-wrap">
+        <ul class="list" id="list" aria-live="polite"></ul>
+        <div class="empty" id="empty" hidden>
+          <div class="empty-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect x="6" y="14" width="52" height="36" rx="10" />
+              <path d="M27 25.5v13l11-6.5z" class="play" />
+              <path d="M12 54L52 10" class="slash" />
+            </svg>
+          </div>
+          <p class="empty-title" id="empty-title">Henüz gizlenen kanal yok</p>
+          <p class="empty-sub" id="empty-sub">YouTube’da bir videonun üzerine gel, kanal adının yanındaki <b>gizle</b> düğmesine bas ya da kanal adını yukarıya yaz.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      <div class="setting">
+        <div class="setting-text">
+          <span class="setting-title">Kartlarda gizle düğmesi</span>
+          <span class="setting-sub">Videoların üzerine gelince göster</span>
+        </div>
+        <label class="switch small">
+          <input type="checkbox" id="hover-button" role="switch" aria-label="Kartlarda gizle düğmesi" />
+          <span class="track"><span class="thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="sync" id="sync">
+        <button type="button" class="sync-head" id="sync-toggle" aria-expanded="false" aria-controls="sync-body">
+          <span class="sync-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.8 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5 4-1.3 6.8-5.1 6.8-9.6C22 6.6 17.5 2 12 2z"/></svg>
+          </span>
+          <span class="setting-text">
+            <span class="setting-title">GitHub Gist ile eşitle</span>
+            <span class="setting-sub" id="sync-status"><i class="dot"></i><span id="sync-status-text">Bağlı değil</span></span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+
+        <div class="sync-body" id="sync-body">
+          <div class="sync-inner">
+            <form id="sync-form" class="sync-form" autocomplete="off">
+              <label class="mini-field">
+                <span>Gist bağlantısı</span>
+                <input id="sync-gist" type="text" spellcheck="false" placeholder="https://gist.github.com/kullanici/abc123…" />
+              </label>
+              <label class="mini-field">
+                <span>Token <em>isteğe bağlı · yazmak için</em></span>
+                <input id="sync-token" type="password" spellcheck="false" placeholder="github_pat_… (gist yetkisi)" />
+              </label>
+              <p class="sync-help">
+                Gist’te JSON ya da düz metin olabilir; düz metinde her satıra bir kanal yaz
+                (<code>@kullanici</code>, bağlantı ya da ad). Token girersen burada gizlediğin
+                kanallar da gist’e yazılır. Gist’i boş bırakıp yalnızca token girersen gizli bir gist oluşturulur.
+              </p>
+              <p class="sync-msg" id="sync-msg"></p>
+              <div class="sync-actions" id="sync-actions-off">
+                <button type="submit" class="pill-btn primary" id="sync-connect">Bağlan</button>
+              </div>
+              <div class="sync-actions" id="sync-actions-on" hidden>
+                <button type="button" class="pill-btn" id="sync-disconnect">Bağlantıyı kes</button>
+                <a class="pill-btn link" id="sync-open" target="_blank" rel="noopener">Gist’i aç</a>
+                <button type="button" class="pill-btn primary" id="sync-now">Şimdi eşitle</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+      <span id="snackbar-text"></span>
+      <button type="button" id="snackbar-undo">Geri Al</button>
+    </div>
+  </main>
+
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
